@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
+import { withBase } from "@/lib/base";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const SECTIONS = [
@@ -100,7 +101,7 @@ export function SiteNav() {
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <a
-            href={siteConfig.links.resume}
+            href={withBase(siteConfig.links.resume)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent sm:flex"
@@ -167,7 +168,7 @@ export function SiteNav() {
             </div>
             <div className="px-8 pb-10">
               <a
-                href={siteConfig.links.resume}
+                href={withBase(siteConfig.links.resume)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}

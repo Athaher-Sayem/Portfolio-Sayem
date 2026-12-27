@@ -28,6 +28,8 @@ export interface SiteConfig {
   exclude: string[];
   accent: string;
   galleryPreviews: string[];
+  /** Gallery folders that still have the name a repo had before it was renamed. */
+  galleryFolders: Record<string, string>;
   skills: Record<string, string[]>;
   techMarquee: string[];
   experience: Array<{
@@ -66,23 +68,24 @@ export const siteConfig: SiteConfig = {
     github: "https://github.com/Athaher-Sayem",
     linkedin: "https://www.linkedin.com/in/athaher-sayem-3656671b8/",
     x: "",
-    resume: "/resume",
+    resume: "/resume/",
     gallery: "https://athaher-sayem.github.io/Showcase-Design-Gallery/",
   },
   /** Repos to pin first, regardless of stars/update time. */
-  featured: ["E-COM_Store", "Phimart", "AI_News_Scraper"],
+  featured: ["E-COM_Store"],
   /** Repos to always hide (e.g. the portfolio itself or archives). */
   exclude: ["Portfolio"],
   /** Accent — primary purple (dark mode). Swap the hex values here and in
    *  app/globals.css (--color-accent dark + light) and the whole site follows. */
   accent: "#C4A0F5",
   /** Repos that also have a public design-preview page in the gallery. */
+  galleryFolders: { "Bank-Management-Project": "Bank-Managemnt-Project" },
   galleryPreviews: [
     "AI_Health_Checkup",
     "architecture-overview",
     "Athaher-Sayem",
     "Auto_Backup_System",
-    "Bank-Managemnt-Project",
+    "Bank-Management-Project",
     "CNN_CIFAR_10",
     "Drinks",
     "Dynamic-Programming",

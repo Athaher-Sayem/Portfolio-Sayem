@@ -25,6 +25,7 @@ A modern, dark-first single-page portfolio for **Md. Athaher Sayem Fahim** — b
 │   ├── layout.tsx          # metadata, fonts, theme bootstrap, JSON-LD
 │   ├── page.tsx            # assembles sections in order
 │   ├── globals.css         # Tailwind v4 theme + design tokens + keyframes
+│   ├── work/[slug]/page.tsx # one page for each case study
 │   └── resume/page.tsx     # print-friendly résumé
 ├── components/
 │   ├── SiteNav.tsx         # sticky blur nav, active-section underline, mobile menu
@@ -39,6 +40,7 @@ A modern, dark-first single-page portfolio for **Md. Athaher Sayem Fahim** — b
 │   ├── Contact.tsx         # mailto + copy-to-clipboard toast
 │   ├── Reveal.tsx          # shared scroll-reveal variants
 │   └── PrintButton.tsx
+├── data/caseStudies.ts     # ★ EDIT THIS: the text of the case studies
 ├── data/siteConfig.ts      # ★ EDIT THIS: name, links, featured repos, accent
 ├── lib/
 │   ├── github.ts           # fetch + normalize + caching + fallback
@@ -131,3 +133,7 @@ every push to `main`.
 - Transform/opacity-only animation; self-hosted fonts; two small images; no
   external CDNs. E2E suite covers 375–1920 px, console errors, failed
   responses, and interaction states.
+
+## Licence
+
+[MIT](LICENSE).

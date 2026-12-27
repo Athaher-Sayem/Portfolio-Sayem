@@ -1,3 +1,4 @@
+import { caseStudies } from "@/data/caseStudies";
 import { siteConfig, languageColors } from "@/data/siteConfig";
 import type { GitHubRepo, Project } from "@/lib/types";
 import { withBase } from "@/lib/base";
@@ -32,7 +33,9 @@ export function normalizeProjects(raw: GitHubRepo[]): Project[] {
     (repo) =>
       !repo.fork &&
       !repo.archived &&
-      !siteConfig.exclude.includes(repo.name),
+      !siteConfig.exclude.includes(repo.name) &&
+      // These are already shown above, as case studies.
+      !caseStudies.some((study) => study.repo === repo.name),
   );
   const rank = (repo: GitHubRepo) => {
     const featured = siteConfig.featured.includes(repo.name);

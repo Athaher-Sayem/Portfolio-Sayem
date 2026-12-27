@@ -49,7 +49,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
   const title = project.name.replace(/-/g, " ");
   const previewHref = siteConfig.galleryPreviews.includes(project.name)
-    ? `${siteConfig.links.gallery}showcases/${project.name}/index.html`
+    ? `${siteConfig.links.gallery}showcases/${siteConfig.galleryFolders[project.name] ?? project.name}/index.html`
     : null;
 
   return (

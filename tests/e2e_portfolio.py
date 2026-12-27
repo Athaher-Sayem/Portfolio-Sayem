@@ -54,7 +54,7 @@ def test_theme_toggle_persists(site):
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(color_scheme="dark")
-        page.goto(site)
+        page.goto(site, wait_until="networkidle")  # the button works once React has loaded
         # Start dark (system preference) → button should switch to light.
         assert not page.evaluate('document.documentElement.classList.contains("light")')
         button = page.get_by_role("button", name="Switch to light mode")
@@ -133,6 +133,44 @@ def test_resume_page(site):
         browser.close()
 
 
+def test_resume_button_opens_the_resume(site):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.goto(site)
+        href = page.get_by_role("banner").get_by_role("link", name="Resume").evaluate("e => e.href")
+        assert page.goto(href).status == 200
+        expect(page.locator("h1")).to_contain_text("Md. Athaher Sayem Fahim")
+        browser.close()
+
+
+def test_every_case_study_can_be_read_in_turn(site):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 360, "height": 800})
+        failed = []
+        page.on("response", lambda r: failed.append((r.status, r.url)) if r.status >= 400 else None)
+        page.route("**/api.github.com/**", lambda route: route.abort())
+        page.goto(site, wait_until="networkidle")
+        links = page.locator("#projects a")
+        total = links.count()
+        assert total == 5
+        links.first.click()
+        titles = set()
+        for _ in range(total):
+            page.wait_for_url("**/work/**")
+            page.wait_for_function("seen => !seen.includes(document.querySelector('h1').innerText)", arg=list(titles))
+            titles.add(page.locator("h1").inner_text())
+            assert page.locator("h2").count() == 5
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.get_by_role("navigation", name="Next project").get_by_role("link").click()
+        assert len(titles) == total
+        page.get_by_role("link", name="All work").click()
+        page.wait_for_url("**/#projects")
+        assert not failed, failed
+        browser.close()
+
+
 @pytest.mark.parametrize("width", [375, 768, 1024, 1440, 1920])
 def test_responsive_layout_no_errors(site, width):
     with sync_playwright() as pw:
@@ -145,8 +183,8 @@ def test_responsive_layout_no_errors(site, width):
         page.goto(site, wait_until="networkidle")
         page.locator("article", has_text="Open repo").first.wait_for(timeout=15000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-        assert page.locator("img").evaluate_all(
-            "xs => xs.every(x => x.complete && x.naturalWidth > 0)"
-        )
+        for image in page.locator("img").all():
+            image.scroll_into_view_if_needed()  # images further down load when they are near
+            page.wait_for_function("x => x.complete && x.naturalWidth > 0", arg=image.element_handle())
         assert not errors and not failed, (width, errors, failed)
         browser.close()
