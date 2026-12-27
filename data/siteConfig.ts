@@ -28,6 +28,8 @@ export interface SiteConfig {
   exclude: string[];
   accent: string;
   galleryPreviews: string[];
+  /** Gallery folders that still have the name a repo had before it was renamed. */
+  galleryFolders: Record<string, string>;
   skills: Record<string, string[]>;
   techMarquee: string[];
   experience: Array<{
@@ -77,12 +79,13 @@ export const siteConfig: SiteConfig = {
    *  app/globals.css (--color-accent dark + light) and the whole site follows. */
   accent: "#C4A0F5",
   /** Repos that also have a public design-preview page in the gallery. */
+  galleryFolders: { "Bank-Management-Project": "Bank-Managemnt-Project" },
   galleryPreviews: [
     "AI_Health_Checkup",
     "architecture-overview",
     "Athaher-Sayem",
     "Auto_Backup_System",
-    "Bank-Managemnt-Project",
+    "Bank-Management-Project",
     "CNN_CIFAR_10",
     "Drinks",
     "Dynamic-Programming",
