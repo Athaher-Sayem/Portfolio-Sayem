@@ -66,11 +66,11 @@ export const siteConfig: SiteConfig = {
     github: "https://github.com/Athaher-Sayem",
     linkedin: "https://www.linkedin.com/in/athaher-sayem-3656671b8/",
     x: "",
-    resume: "/resume",
+    resume: "/resume/",
     gallery: "https://athaher-sayem.github.io/Showcase-Design-Gallery/",
   },
   /** Repos to pin first, regardless of stars/update time. */
-  featured: ["E-COM_Store", "Phimart", "AI_News_Scraper"],
+  featured: ["E-COM_Store"],
   /** Repos to always hide (e.g. the portfolio itself or archives). */
   exclude: ["Portfolio"],
   /** Accent — primary purple (dark mode). Swap the hex values here and in

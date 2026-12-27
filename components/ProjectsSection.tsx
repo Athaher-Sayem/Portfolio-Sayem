@@ -7,7 +7,6 @@ import { siteConfig } from "@/data/siteConfig";
 import { fetchGitHubProjects } from "@/lib/github";
 import type { ProjectsState, Project } from "@/lib/types";
 import { ProjectCard } from "@/components/ProjectCard";
-import { SectionHeading } from "@/components/SectionHeading";
 
 function SkeletonCard() {
   return (
@@ -59,8 +58,8 @@ export function ProjectsSection() {
   }, [load, reloadKey]);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHeading index="03" eyebrow="Selected work" title="Things I’ve built" accent="and shipped." />
+    <section id="repositories" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <h2 className="mb-8 font-display text-3xl tracking-tight">More on GitHub</h2>
 
       <div className="grid gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
