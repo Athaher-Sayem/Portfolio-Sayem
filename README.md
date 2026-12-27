@@ -6,6 +6,19 @@ A modern, dark-first single-page portfolio for **Md. Athaher Sayem Fahim** — b
 
 ---
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    G[GitHub API] -->|when it is built| S[projects.json]
+    S --> N[Next.js static pages]
+    C[siteConfig.ts and case studies] --> N
+    N --> P[GitHub Pages]
+    P --> V[Visitor]
+    G -->|live, kept for 1 hour| V
+    S -->|if GitHub does not answer| V
+```
+
 ## Tech stack
 
 | Layer | Choice |
