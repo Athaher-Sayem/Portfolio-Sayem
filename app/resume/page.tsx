@@ -21,7 +21,6 @@ export default function ResumePage() {
           <div className="text-left font-mono text-xs leading-relaxed text-muted sm:text-right">
             <p>{siteConfig.location}</p>
             <p>{siteConfig.links.email}</p>
-            <p>+880 1775692383</p>
             <p>github.com/{siteConfig.githubUsername}</p>
           </div>
         </div>

@@ -133,3 +133,7 @@ every push to `main`.
 - Transform/opacity-only animation; self-hosted fonts; two small images; no
   external CDNs. E2E suite covers 375–1920 px, console errors, failed
   responses, and interaction states.
+
+## Licence
+
+[MIT](LICENSE).
